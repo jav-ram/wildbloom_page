@@ -1,0 +1,84 @@
+---
+import Site from '../../layouts/Site.astro';
+import { url, PATREON, KOFI, INSTAGRAM, HANDBOOK_PDF, QUICK_RULES_PDF } from '../../lib/url';
+---
+<Site title="How Hellebore plays — Wildbloom Studio" current="how-it-plays" description="Roll a d20, spend six action points, and hold your lane: how a turn of Hellebore works.">
+<main class="how">
+<section class="night" aria-labelledby="how-title" style="border-bottom: 1px solid var(--rule); min-height: calc(100svh - 72px); display: flex; align-items: center">
+<div class="wrap" style="flex: 1; padding-top: var(--space-16); padding-bottom: var(--space-16); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-16)">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<h1 id="how-title" style="font: 400 clamp(56px, 6.4vw, 96px)/1 var(--f-display); color: var(--fg)">How Hellebore plays</h1>
+<p style="margin: 0; font: 400 clamp(22px, 2.2vw, 28px)/1.3 var(--f-serif); color: var(--soft); max-width: 30ch">Roll a d20, spend six action points, and hold your lane.</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2)">
+<a class="btn pri" href={url("#playtest")}>Read the free playtest</a>
+<a class="btn sec" href={url("hellebore/classes/")}>Meet the classes</a>
+</div>
+</div>
+<figure role="img" aria-label="Diagram of the lanes: each side has a Back and a Front lane, and the two Front lanes face each other" style="flex: 1 1 520px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3)">
+<div class="lanes" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3)"><div class="lane"><p class="ln">Your back</p><p class="lw">Casters and archers</p></div><div class="lane front"><p class="ln">Your front</p><p class="lw">Fighters</p></div><div class="lane front"><p class="ln">Enemy front</p><p class="lw">Melee reaches here</p></div><div class="lane"><p class="ln">Enemy back</p><p class="lw">Only abilities that say any lane</p></div></div>
+<figcaption style="font: 400 16px/24px var(--f-ui); color: var(--soft)">No grid. Changing lanes costs 1 AP.</figcaption>
+</figure>
+</div>
+</section>
+<section class="bone" aria-labelledby="roll-title">
+<div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); align-items: flex-end">
+<h2 id="roll-title" style="flex: 1 1 520px; font: 400 clamp(64px, 9vw, 136px)/0.95 var(--f-display); color: var(--fg)">d20 + one attribute</h2>
+<p style="flex: 1 1 320px; margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 36ch">Beat the target number. Beat it by 10 or more for a critical success, and a critical hit deals double damage.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-10) var(--space-8)"><div class="step"><h3>Might</h3><p>Strength and toughness</p></div><div class="step"><h3>Agility</h3><p>Speed and precision</p></div><div class="step"><h3>Mind</h3><p>Learning and preparation</p></div><div class="step"><h3>Will</h3><p>Presence, faith and resolve</p></div></div>
+</div>
+</section>
+<section class="night" aria-labelledby="turn-title">
+<div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10) var(--space-16); align-items: center">
+<h2 id="turn-title" style="flex: 1 1 420px; font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">Six action points, every turn, every level</h2>
+<div role="img" aria-label="Six action points" style="flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: var(--space-8); padding: var(--space-4)"><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-10) var(--space-8)"><div class="step"><h3>Start</h3><p>Roll a d6 for each spent ability to see if it is ready again.</p></div><div class="step"><h3>Spend</h3><p>Use your 6 AP on ready abilities, each once per turn.</p></div><div class="step"><h3>Keep</h3><p>AP you hold back pays for Instants on the enemy’s turn.</p></div></div>
+</div>
+</section>
+<section class="bone" aria-labelledby="load-title">
+<div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-16); align-items: flex-end">
+<h2 id="load-title" style="flex: 1 1 440px; font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">Your class is the abilities you carry</h2>
+<p style="flex: 1 1 320px; margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 40ch">Pick four at level 1 and one more each level. They lie face up. Combos are a bonus, never a requirement.</p>
+</div>
+<figure data-slot="three ability cards, from Player’s Handbook v0.2" aria-label="One ability for each ready rule: Hex, Riposte and Last Bastion" style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); gap: var(--space-10) var(--space-8)"><div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
+<p style="margin: 0; font: 400 28px/1.1 var(--f-display); color: var(--fg)">At will</p>
+<p style="margin: 0; font: 400 17px/26px var(--f-serif); color: var(--soft)">Always ready</p>
+<article class="card"><div class="art"><span class="apr" role="img" aria-label="Costs 1 AP"><span class="apd"></span></span><span class="chips"><span class="chip "><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="Spell"><path d="M11.5 2 L5 11 H10 L8 18 L15 8.5 H10 Z"></path></svg></span></span><span class="sig"><svg width="56" height="56" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2 10 C5 5 15 5 18 10 C15 15 5 15 2 10 Z M10 6.5 C11.6 8.5 11.6 11.5 10 13.5 C8.4 11.5 8.4 8.5 10 6.5 Z"></path></svg></span></div><div class="panel"><p class="cn">Hex</p><p class="ct">Spell</p><p class="cx">One enemy, any lane: it is Hexed until the end of combat: it takes +1d4 damage from your attacks.</p><p class="cf"><span>Warlock</span><span class="rd">At will</span></p></div></article>
+</div><div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
+<p style="margin: 0; font: 400 28px/1.1 var(--f-display); color: var(--fg)">Recharge</p>
+<p style="margin: 0; font: 400 17px/26px var(--f-serif); color: var(--soft)">Spent once used. A d6 brings it back.</p>
+<article class="card"><div class="art"><span class="apr" role="img" aria-label="Costs 2 AP"><span class="apd"></span><span class="apd"></span></span><span class="chips"><span class="chip "><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="Attack"><path d="M10 2 L11.5 4 V12.5 H8.5 V4 Z M10 4.5 V11 M5.5 12.5 H14.5 M10 12.5 V16.5 M8.5 18 H11.5"></path></svg></span><span class="chip inst"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="Instant"><path d="M5 3 H15 M5 17 H15 M6 3 C6 8 14 12 14 17 M14 3 C14 8 6 12 6 17"></path></svg></span></span><span class="sig"><svg width="56" height="56" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M10 2 V12.5 M5.5 12.5 C5.5 16 14.5 16 14.5 12.5 Z M10 15.2 V18 M8 18 H12"></path></svg></span></div><div class="panel"><p class="cn">Riposte</p><p class="ct">Attack, instant</p><p class="cx">When a melee attack misses you, make a basic attack against the attacker. On a hit, add 1d4 damage, plus your Agility if the attacker is your bait. Once per miss.</p><p class="cf"><span>Duelist</span><span class="rd">Recharge 5+</span></p></div></article>
+</div><div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
+<p style="margin: 0; font: 400 28px/1.1 var(--f-display); color: var(--fg)">Ultimate</p>
+<p style="margin: 0; font: 400 17px/26px var(--f-serif); color: var(--soft)">Charges on a 5 or 6. The big moment.</p>
+<article class="card"><div class="art"><span class="apr" role="img" aria-label="Costs 3 AP"><span class="apd"></span><span class="apd"></span><span class="apd"></span></span><span class="chips"><span class="chip "><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="Defensive"><path d="M10 2.5 L16 4.5 V10 C16 13.5 13.5 16 10 17.5 C6.5 16 4 13.5 4 10 V4.5 Z"></path></svg></span></span><span class="sig"><svg width="56" height="56" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4.5 4.5 C6 3 14 3 15.5 4.5 V15 L13 17.5 H7 L4.5 15 Z M6 9 H9 M11 9 H14 M10 3.5 V17.5 M12.5 12 H13.5 M12.5 14.5 H13.5"></path></svg></span></div><div class="panel"><p class="cn">Last Bastion</p><p class="ct">Defensive</p><p class="cx">Your shield regains all its HP, even if your defense was down. For a round, you Taunt every enemy, and you Block your armor bonus against every hit you take.</p><p class="cf"><span>Knight</span><span class="rd ult">Ultimate</span></p></div></article>
+</div></figure>
+</div>
+</section>
+<section class="night" aria-labelledby="quirk-title">
+<div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-16)">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 id="quirk-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">What the dark leaves on you</h2>
+<p style="margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 34ch">After a traumatic event, roll a d4: 1 to 3 is an affliction, 4 is a virtue. Then roll a d6. Quirks mostly affect the roleplaying side of the game.</p>
+<p style="margin: 0; align-self: flex-start; padding: var(--space-1) var(--space-3); border: 1px solid var(--rule); border-radius: 4px; font: 500 15px/22px var(--f-ui); color: var(--soft)">More quirks coming</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0"><h3 style="font: 500 18px/24px var(--f-ui); color: var(--muted); padding-bottom: var(--space-3); border-bottom: 1.5px solid var(--fg)">Afflictions</h3><ol class="q" style="list-style: none; margin: 0; padding: 0"><li><span>1</span>Alcoholism</li><li><span>2</span>Paranoia</li><li><span>3</span>Nightmares</li><li><span>4</span>Jumpy</li><li><span>5</span>Survivor’s Guilt</li><li><span>6</span>Clumsy</li></ol></div>
+<div style="flex: 1 1 280px; min-width: 0"><h3 style="font: 500 18px/24px var(--f-ui); color: var(--muted); padding-bottom: var(--space-3); border-bottom: 1.5px solid var(--fg)">Virtues</h3><ol class="q" style="list-style: none; margin: 0; padding: 0"><li><span>1</span>Perseverance</li><li><span>2</span>Steady Nerves</li><li><span>3</span>Gentle Heart</li><li><span>4</span>Honest Face</li><li><span>5</span>Old Soul</li><li><span>6</span>Brave Heart</li></ol></div>
+</div>
+</section>
+<section class="bone" aria-labelledby="char-title">
+<div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+<h2 id="char-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg); max-width: 18ch">A level 1 character in a few minutes</h2>
+<ol style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-10) var(--space-8)"><li class="step" style="list-style: none"><h3>Class</h3><p>Your role, attribute and abilities</p></li><li class="step" style="list-style: none"><h3>Attributes</h3><p>All start at 0, plus your +1</p></li><li class="step" style="list-style: none"><h3>Skills</h3><p>Three training points</p></li><li class="step" style="list-style: none"><h3>Equipment</h3><p>Armor and one weapon</p></li><li class="step" style="list-style: none"><h3>Loadout</h3><p>Four abilities, face up</p></li></ol>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3)">
+<a class="btn pri" href={url("hellebore/classes/")}>Choose a class</a>
+<a class="btn sec" href={url("#playtest")}>Get the Player’s Handbook</a>
+</div>
+</div>
+</section>
+</main>
+</Site>

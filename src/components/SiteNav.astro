@@ -1,0 +1,26 @@
+---
+import { url, PATREON } from '../lib/url';
+interface Props { current?: string }
+const { current } = Astro.props;
+const links = [
+  { key: 'hellebore', label: 'Hellebore', href: url('#hellebore') },
+  { key: 'how-it-plays', label: 'How it plays', href: url('hellebore/how-it-plays/') },
+  { key: 'classes', label: 'Classes', href: url('hellebore/classes/') },
+  { key: 'ironbound', label: 'Ironbound', href: url('#studio') },
+  { key: 'below-the-light', label: 'Below the Light', href: url('below-the-light/') },
+];
+const item = 'color: var(--soft); text-decoration: none; font: 500 16px/1 var(--f-ui); padding: var(--space-3) 0; white-space: nowrap';
+---
+<header class="night" style="border-bottom: 1px solid var(--rule)">
+<nav class="wrap" aria-label="Main" style="padding-top: var(--space-3); padding-bottom: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8)">
+<a href={url()} style="display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--fg); font: 400 22px/1 var(--f-display); margin-right: auto"><img src={url('seal.svg')} alt="" width="36" height="36" style="display: block">Wildbloom Studio</a>
+<details class="mnav"><summary class="btn sec" style="min-height: 44px">Menu</summary><div style="display: flex; flex-direction: column; padding: var(--space-3) 0">
+{links.map((l) => <a href={l.href} aria-current={current === l.key ? 'page' : undefined} style={item}>{l.label}</a>)}
+<a href={PATREON} target="_blank" rel="noopener" style={item}>Support us</a>
+</div></details>
+<div class="dnav" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6)">
+{links.map((l) => <a href={l.href} aria-current={current === l.key ? 'page' : undefined} style={item}>{l.label}</a>)}
+<a class="btn sec" href={PATREON} target="_blank" rel="noopener" style="min-height: 44px">Support us</a>
+</div>
+</nav>
+</header>

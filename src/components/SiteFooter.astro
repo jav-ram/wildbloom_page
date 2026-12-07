@@ -1,0 +1,18 @@
+---
+import { url, PATREON, KOFI, INSTAGRAM, REDDIT } from '../lib/url';
+---
+<footer class="plum" style="border-top: 1px solid var(--rule)">
+<div class="wrap" style="padding-top: var(--space-16); padding-bottom: var(--space-10); display: flex; flex-direction: column; gap: var(--space-10)">
+<div style="display: flex; align-items: center; gap: var(--space-4)"><img src={url('seal.svg')} alt="" width="56" height="56" style="display: block"><p style="margin: 0; font: 400 clamp(32px, 4vw, 48px)/1 var(--f-display); color: var(--fg)">Wildbloom Studio</p></div>
+<nav class="foot" aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); font: 400 16px/24px var(--f-ui)">
+<a href={url('#hellebore')}>Hellebore</a><a href={url('hellebore/how-it-plays/')}>How it plays</a><a href={url('hellebore/classes/')}>Classes</a><a href={url('below-the-light/')}>Below the Light</a><a href={url('#studio')}>Ironbound</a><a href={url('classes/')}>D&amp;D classes</a><a href={url('simulator/')}>Simulator</a><a href={url('about/')}>About</a>
+</nav>
+<nav class="foot" aria-label="Follow and support" style="display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); font: 400 16px/24px var(--f-ui)">
+<a href={PATREON} target="_blank" rel="noopener">Patreon</a><a href={KOFI} target="_blank" rel="noopener">Ko-fi</a><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a href={REDDIT} target="_blank" rel="noopener">Reddit</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<p style="margin: 0; font: 400 14px/20px var(--f-ui); color: var(--muted); max-width: 64ch">Hellebore is a playtest. Rules and numbers will change. Wildbloom Studio, 2026.</p>
+<p style="margin: 0; font: 400 14px/20px var(--f-ui); color: var(--muted); max-width: 80ch">Below the Light is inspired by Made in Abyss by Akihito Tsukushi. Wildbloom Studio’s 5e material is unofficial homebrew, not affiliated with or endorsed by Wizards of the Coast. Dungeons &amp; Dragons is a trademark of Wizards of the Coast LLC.</p>
+</div>
+</div>
+</footer>
