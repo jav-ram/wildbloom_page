@@ -90,3 +90,11 @@ p{text-wrap:pretty}
 .btl .index a{font:400 19px/26px var(--f-display);text-decoration:none}.btl .index a:hover{text-decoration:underline}
 .btl .island-frame{display:block;width:100%;min-height:640px;border:1px solid var(--rule);border-radius:4px;background:var(--bg)}
 .btl [id]{scroll-margin-top:var(--space-6)}
+/* Keywords on ability cards: bold and underlined, with a tooltip (src/scripts/keywords.ts). */
+.card .kw{font-weight:600;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:var(--ox);cursor:help;border-radius:2px}
+.card .ct .kw,.card .rd .kw{font-weight:600}
+.card .rd.ult .kw{text-decoration-color:var(--gilt-d)}
+.card .kw:hover,.card .kw:focus-visible{text-decoration-thickness:2px;background:var(--bone-200)}
+.card .kw:focus-visible{outline:2px solid var(--ox);outline-offset:1px}
+.kw-tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));box-sizing:border-box;padding:var(--space-3) var(--space-4);border:1px solid var(--rule-n);border-radius:6px;background:var(--night-vellum);color:var(--ink-n);font:400 15px/22px var(--f-ui);box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.kw-tip[hidden]{display:none}
