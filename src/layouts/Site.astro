@@ -1,0 +1,35 @@
+---
+// Layout for the redesigned pages (Hellebore design system). Older pages still use Base.astro.
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/hellebore.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'hellebore' | 'how-it-plays' | 'classes' | 'ironbound' | 'below-the-light';
+}
+const { title, description = 'Hellebore, a tabletop RPG of fast, brutal combat and deep roleplay, from Wildbloom Studio. Free playtest.', current } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('seal.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=IM+Fell+English+SC&family=Spectral:wght@400;500;600&display=swap" />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="night" style="min-height: 100%">
+      <SiteNav current={current} />
+      <slot />
+      <SiteFooter />
+    </div>
+  </body>
+</html>

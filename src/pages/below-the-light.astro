@@ -1,7 +1,177 @@
 ---
-import Base from '../layouts/Base.astro';
-import BelowTheLight from '../components/BelowTheLight.svelte';
+// Below the Light, in the redesign's template: hero, the setting, the descent, known creatures.
+// Every block comes from src/data/below-the-light.content.json. Copy still marked [TO WRITE] is left off this page.
+import Site from '../layouts/Site.astro';
+import { url } from '../lib/url';
+import { inline } from '../lib/inline';
+import { PAGE, ERAS, LAYER_1, CREATURES, RELICS, RUNNING, tabsFor } from '../data/below-the-light';
+
+/** True for copy that is still a [PLACEHOLDER]. */
+const todo = (s: string) => /\[[A-Z0-9 ]{3,}/.test(s);
+const ready = (paras: string[]) => paras.filter((p) => !todo(p));
+
+// The setting topics, as the era-1 view of the old page showed them (the light still shines).
+const [overview, rim, culture, religion] = tabsFor(ERAS[0]);
+const topics = (t: typeof overview) => t.topics.map((tp) => ({ ...tp, paras: ready(tp.paras) })).filter((tp) => tp.paras.length);
+const settingColumns = [
+  { title: 'Lightrest and the Well', lede: 'The island, the rod of light and the bottomless Well itself', topics: topics(overview) },
+  { title: 'The Rim', lede: 'The collective, fees, rivalries, dangers and settlements at the edge', topics: topics(rim) },
+  { title: 'Culture and religion', lede: 'Ranks, patrons and proof among delvers; the faiths and the cult', topics: [...topics(culture), ...topics(religion)] },
+];
+
+const eras = ERAS.map((e) => ({
+  ...e,
+  blocks: e.blocks
+    .map((b) => (b.type === 'ul' ? { ...b, items: b.items.filter((i) => !todo(i)) } : b))
+    .filter((b) => (b.type === 'ul' ? b.items.length > 0 : !todo(b.text))),
+}));
+
+const layers = Array.from({ length: 13 }, (_, i) => ({ n: i + 1, name: i === 0 ? LAYER_1.name : null }));
+const habitatCount = (name: string) => CREATURES.filter((c) => name.endsWith(c.habitat)).length;
 ---
-<Base title="Below the Light — Wildbloom Studio" current="below-the-light" theme="dark" description="A bottomless, unexplored D&D 5e setting you can drop into any campaign: thirteen layers, three eras.">
-  <BelowTheLight client:load />
-</Base>
+<Site title="Below the Light — Wildbloom Studio" current="below-the-light" description={PAGE.tagline}>
+<main class="btl">
+<section class="plum" aria-labelledby="btl-title" style="border-bottom: 1px solid var(--rule); min-height: calc(100svh - 72px); display: flex; align-items: center">
+<div class="wrap" style="flex: 1; padding-top: var(--space-24); padding-bottom: var(--space-24); display: flex; flex-wrap: wrap; gap: var(--space-10) var(--space-16); align-items: flex-end">
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<h1 id="btl-title" style="font: 400 clamp(72px, 11vw, 168px)/0.92 var(--f-display); color: var(--fg)">Below the Light</h1>
+<p style="margin: 0; font: 400 clamp(22px, 2.2vw, 28px)/1.3 var(--f-serif); color: var(--soft); max-width: 34ch">A bottomless D&amp;D 5e setting to drop into any campaign. Thirteen layers, three eras.</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3)">
+<a class="btn pri" href="#creatures">Known creatures</a>
+<a class="btn sec" href="#setting">Read the setting</a>
+</div>
+</div>
+<p style="flex: 1 1 280px; margin: 0; font: 400 18px/28px var(--f-serif); color: var(--soft)">{PAGE.intro}</p>
+</div>
+</section>
+
+<section id="setting" class="night" aria-labelledby="set-title">
+<div class="wrap" style="padding-top: var(--space-24); padding-bottom: var(--space-24); display: flex; flex-direction: column; gap: var(--space-12)">
+<h2 id="set-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">The setting</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6)">
+{settingColumns.map((col) => (
+<article class="block">
+<h3>{col.title}</h3>
+<p class="lede">{col.lede}</p>
+{col.topics.map((tp) => (
+<div class="topic"><h4>{tp.title}</h4>{tp.paras.map((p) => <p set:html={inline(p)} />)}</div>
+))}
+</article>
+))}
+</div>
+<article id="lightrest" class="block">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); align-items: baseline; justify-content: space-between">
+<h3>Map of Lightrest</h3>
+<p class="lede" style="max-width: 52ch">Walk a party across Lightrest under fog of war, hour by hour, until they find the way to the rim. Switch to Player view to share the screen.</p>
+</div>
+<iframe class="island-frame" title="Interactive map of Lightrest" src={url('island-map.html?theme=dark')} loading="lazy"></iframe>
+</article>
+<article id="eras" class="block">
+<h3>Three eras</h3>
+<p class="lede">How the campaign moves from era to era, and what ends each one</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-8)">
+{eras.map((e) => (
+<div class="topic era">
+<p class="src">{e.num} · {e.lit ? 'The light shines' : 'The light has gone out'}</p>
+<h4>{e.name}</h4>
+{e.blocks.map((b) => b.type === 'ul'
+  ? <ul>{b.items.map((i) => <li set:html={inline(i)} />)}</ul>
+  : <p set:html={inline(b.text)} />)}
+</div>
+))}
+</div>
+</article>
+</div>
+</section>
+
+<section id="descent" class="plum" aria-labelledby="desc-title">
+<div class="wrap" style="padding-top: var(--space-24); padding-bottom: var(--space-24); display: flex; flex-direction: column; gap: var(--space-12)">
+<h2 id="desc-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">The descent</h2>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div style="flex: 3 1 480px; min-width: 0"><article class="block">
+<p class="src">Layer 1 of 13 · Charted</p>
+<h3>Layer 1: {LAYER_1.name}</h3>
+<p>{LAYER_1.overview}</p>
+<div class="tags">{LAYER_1.habitats.map((h) => <a href={`#habitat-${h.name.toLowerCase().replace(/\W+/g, '-')}`}>{h.name}</a>)}</div>
+<div class="habitats">
+{LAYER_1.habitats.map((h) => (
+<div class="topic" id={`habitat-${h.name.toLowerCase().replace(/\W+/g, '-')}`}>
+<h4>{h.name}</h4>
+<p>{h.text}</p>
+{habitatCount(h.name) > 0 && <p class="src"><a href={url(`below-the-light/creatures/?q=${encodeURIComponent(h.name.replace(/^The /, ''))}`)}>{habitatCount(h.name)} known creatures</a></p>}
+</div>
+))}
+</div>
+<aside class="lore"><p class="src">{LAYER_1.congregation.name}</p><p>{LAYER_1.congregation.text}</p></aside>
+</article></div>
+<div style="flex: 2 1 320px; min-width: 0"><article class="block">
+<h3>Layers 2 to 13</h3>
+<p class="lede">Not written yet. Deeper layers open as they are charted.</p>
+<ol class="gauge">
+{layers.map((l) => (
+<li class={l.name ? 'charted' : undefined} style={`--depth: ${l.n}`}>
+<span class="num">{l.n}</span>
+<span>{l.name ?? 'Uncharted'}</span>
+<span class="src">{l.name ? 'Charted' : 'Not written yet'}</span>
+</li>
+))}
+</ol>
+</article></div>
+</div>
+<article id="relics" class="block">
+<h3>Six relics</h3>
+<p class="lede">The impossible things delvers bring back up</p>
+<div class="tags">{RELICS.map((r) => <a href={`#relic-${r.title.toLowerCase().replace(/\W+/g, '-')}`}>{r.title}</a>)}</div>
+<div class="relics">
+{RELICS.map((r) => (
+<article class="relic" id={`relic-${r.title.toLowerCase().replace(/\W+/g, '-')}`}>
+<h4>{r.title}</h4>
+<p class="src">{r.type} · Layer {r.layer}{r.onlyOneKnown ? ' · Only one known' : ''}</p>
+<p class="flavor">{r.flavor}</p>
+{r.properties.map((pr) => <p><b>{pr.label}</b> <span set:html={inline(pr.text)} /></p>)}
+{r.note && <p class="src" set:html={inline(r.note)} />}
+{r.homage && <p class="src" set:html={inline(r.homage)} />}
+</article>
+))}
+</div>
+</article>
+</div>
+</section>
+
+<section id="creatures" class="night" aria-labelledby="cr-title">
+<div class="wrap" style="padding-top: var(--space-24); padding-bottom: var(--space-24); display: flex; flex-direction: column; gap: var(--space-12)">
+<h2 id="cr-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">Known creatures</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); align-items: start">
+<article class="block">
+<h3>Creature index</h3>
+<p class="lede">The {CREATURES.length} creatures delvers have reported, each with its own page and stat block</p>
+<ul class="index">
+{CREATURES.map((c) => (
+<li><a href={url(`below-the-light/creatures/${c.slug}/`)}>{c.name}</a><span class="src">{c.habitat}</span></li>
+))}
+</ul>
+<a class="btn sec" href={url('below-the-light/creatures/')} style="align-self: flex-start">Search all creatures</a>
+</article>
+<article id="running" class="block">
+<h3>Running the Well</h3>
+<p class="lede">{RUNNING.goal}</p>
+<div class="topic"><h4>Creatures</h4><ul>{RUNNING.creatures.map((i) => <li set:html={inline(i)} />)}</ul></div>
+<div class="topic"><h4>The ascent (draft)</h4><ul>{RUNNING.ascent.map((i) => <li set:html={inline(i)} />)}</ul></div>
+<div class="topic"><h4>Magic in the Well</h4><p set:html={inline(RUNNING.magic)} /></div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<script>
+  // The Lightrest map is a same-origin page: size the frame to its content so the page has one scrollbar.
+  const frame = document.querySelector<HTMLIFrameElement>('.island-frame');
+  frame?.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    const size = () => (frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + 'px');
+    size();
+    new ResizeObserver(size).observe(doc.body);
+  });
+</script>
+</Site>
