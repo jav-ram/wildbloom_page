@@ -542,22 +542,7 @@ import { url, PATREON, KOFI, INSTAGRAM, HANDBOOK_PDF, QUICK_RULES_PDF } from '..
 </main>
 
 <script>
-  // One class shows at a time. The picked class is kept in the URL hash, so /hellebore/classes/#knight links work.
-  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
-  const sections = [...document.querySelectorAll<HTMLElement>('[data-class]')];
-  function show(name: string, scroll = false) {
-    const target = sections.find((s) => s.dataset.class === name);
-    if (!target) return;
-    sections.forEach((s) => (s.hidden = s !== target));
-    picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === name)));
-    if (scroll) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  }
-  picks.forEach((b) => b.addEventListener('click', () => {
-    history.replaceState(null, '', '#' + b.dataset.pick);
-    show(b.dataset.pick!);
-  }));
-  const fromHash = () => show(location.hash.slice(1).toLowerCase(), true);
-  window.addEventListener('hashchange', fromHash);
-  if (location.hash) fromHash();
+  import { initPicker } from '../../scripts/picker';
+  initPicker('class');
 </script>
 </Site>
