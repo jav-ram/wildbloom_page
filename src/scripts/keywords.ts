@@ -1,6 +1,8 @@
-// Hellebore keywords on ability cards: set in bold and underlined, with a tooltip that explains the rule.
-// Definitions follow the Player's Handbook v0.2 (keywords, conditions, ready rules and ability types).
-// The cards' text stays as the design wrote it; this script wraps the keywords it finds when the page loads.
+// Hellebore keywords: set in bold and underlined, with a tooltip that explains the rule.
+// Definitions follow the Player's Handbook v0.3 (keywords, conditions, ready rules and ability types).
+// On ability cards the text stays as the design wrote it; this script wraps the keywords it finds when the page loads.
+// Elsewhere, a page can print its own trigger (see Term.astro): a <button class="kw"> whose aria-describedby names
+// its own role="tooltip" element. The same handlers show, place and hide both kinds.
 
 type Tip = (value: string, m: RegExpExecArray) => string;
 interface Rule { re: RegExp; tip: Tip }
@@ -117,30 +119,44 @@ function wrap(el: Element, rules: Rule[]) {
   } else el.replaceChildren(frag);
 }
 
-function place(kw: HTMLElement) {
+/** The tooltip element for a keyword: its own, if the page printed one, else the shared one. */
+function tipFor(kw: HTMLElement): HTMLElement {
+  if (kw.dataset.tip === undefined) {
+    const own = document.getElementById(kw.getAttribute('aria-describedby') ?? '');
+    if (own) return own;
+  }
+  return tipEl;
+}
+
+function place(kw: HTMLElement, tip: HTMLElement) {
   const r = kw.getBoundingClientRect();
-  const t = tipEl.getBoundingClientRect();
+  const t = tip.getBoundingClientRect();
   const gap = 8;
   const left = Math.min(Math.max(gap, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - gap);
   const above = r.top - t.height - gap;
   const top = above >= gap ? above : r.bottom + gap;
-  tipEl.style.left = `${left}px`;
-  tipEl.style.top = `${top}px`;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
 }
 
 function show(kw: HTMLElement) {
-  if (current && current !== kw) current.removeAttribute('aria-describedby');
+  if (current && current !== kw) hide();
   current = kw;
-  tipEl.textContent = kw.dataset.tip ?? '';
-  tipEl.hidden = false;
-  kw.setAttribute('aria-describedby', tipEl.id);
-  place(kw);
+  const tip = tipFor(kw);
+  if (tip === tipEl) {
+    tipEl.textContent = kw.dataset.tip ?? '';
+    kw.setAttribute('aria-describedby', tipEl.id);
+  }
+  tip.hidden = false;
+  place(kw, tip);
 }
 
 function hide() {
-  current?.removeAttribute('aria-describedby');
+  if (!current) return;
+  const tip = tipFor(current);
+  if (tip === tipEl) current.removeAttribute('aria-describedby');
+  tip.hidden = true;
   current = null;
-  tipEl.hidden = true;
 }
 
 export function initKeywords(root: ParentNode = document) {
@@ -172,6 +188,6 @@ export function initKeywords(root: ParentNode = document) {
     pointer = null;
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(); });
-  addEventListener('scroll', () => current && place(current), { passive: true });
-  addEventListener('resize', () => current && place(current));
+  addEventListener('scroll', () => current && place(current, tipFor(current)), { passive: true });
+  addEventListener('resize', () => current && place(current, tipFor(current)));
 }

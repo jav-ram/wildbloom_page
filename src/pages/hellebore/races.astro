@@ -1,0 +1,108 @@
+---
+// The five races of Hellebore v0.3, from the "Hellebore: the five races" board of the website redesign.
+// One race shows at a time; the picker keeps it in the URL hash (#ooze). Treeling shows by default.
+import Site from '../../layouts/Site.astro';
+import Term from '../../components/Term.astro';
+import { url } from '../../lib/url';
+import { ATTRIBUTES, CLASS_GRID, CLASS_ICONS, CLASS_NAMES, DEFAULT_RACE, RACES, modLine, signed, suitsLine } from '../../data/hellebore';
+
+const level = (n: number) => (n > 0 ? 'up' : n < 0 ? 'down' : 'zero');
+const suited = (attrs: readonly string[]) => attrs.flatMap((a) => CLASS_GRID[a as keyof typeof CLASS_GRID]);
+const p17 = 'margin: 0; font: 400 17px/26px var(--f-serif); color: var(--soft)';
+const p18 = 'margin: 0; font: 400 18px/26px var(--f-serif); color: var(--soft)';
+const big = 'margin: 0; font: 400 56px/1 var(--f-display); color: var(--fg)';
+const h3 = 'font: 400 36px/1.1 var(--f-display); color: var(--fg)';
+const col = 'flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column';
+const row = 'display: flex; flex-wrap: wrap; gap: var(--space-10) var(--space-16)';
+---
+<Site title="Hellebore races — Wildbloom Studio" current="races" description="The five races of Hellebore: Human, Treeling, Ooze, Goblin and Marid. Each sets your base HP, attribute modifiers, trainings and a trait.">
+<main>
+<section class="night" aria-labelledby="r-title" style="border-bottom: 1px solid var(--rule)">
+<div class="wrap" style="padding-top: var(--space-16); padding-bottom: var(--space-16); display: flex; flex-direction: column; gap: var(--space-10)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4) var(--space-16)">
+<h1 id="r-title" style="font: 400 clamp(56px, 6vw, 88px)/1 var(--f-display); color: var(--fg)">Five races</h1>
+<p style="margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 44ch">A race sets your base HP, your attribute modifiers, your <Term term="trainings" id="trn-intro">trainings</Term> and a trait. It never adds abilities: those you learn.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3)">
+{RACES.map((r) => (
+<button type="button" class="rpick" data-pick={r.slug} aria-pressed={String(r.slug === DEFAULT_RACE)} aria-controls={r.slug}><span class="rn">{r.name}</span><span class="rm">{modLine(r)}</span></button>
+))}
+</div>
+</div>
+</section>
+
+{RACES.map((r) => (
+<section class="bone" id={r.slug} data-race={r.slug} aria-labelledby={`race-${r.slug}`} hidden={r.slug !== DEFAULT_RACE}>
+<div class="wrap" style="padding-top: var(--space-20); padding-bottom: var(--space-20); display: flex; flex-direction: column; gap: var(--space-16)">
+<div style={row}>
+<div style={`${col}; gap: var(--space-6)`}>
+<h2 id={`race-${r.slug}`} style="font: 400 clamp(64px, 7vw, 112px)/0.95 var(--f-display); color: var(--fg)">{r.name}</h2>
+<p style="margin: 0; font: 400 21px/32px var(--f-serif); color: var(--fg); max-width: 46ch">{r.description}</p>
+</div>
+<div style={`${col}; gap: var(--space-6)`}>
+<h3 style="font: 500 16px/22px var(--f-ui); color: var(--muted)">Attributes</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-3)">
+{ATTRIBUTES.map((a) => (
+<div class={`attr ${level(r.mods[a])}`}><p class="an">{a}</p><p class="av num">{signed(r.mods[a])}</p><div class="dia" aria-hidden="true">{Array.from({ length: Math.abs(r.mods[a]) }, () => <span class={r.mods[a] > 0 ? 'on' : undefined}></span>)}</div></div>
+))}
+</div>
+{r.anyOne && <p style={p17}>Every score starts at 0. A human adds +1 to any one of them, usually the class’s primary attribute.</p>}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); padding-top: var(--space-4); border-top: 1.5px solid var(--fg)">
+<div style="display: flex; align-items: baseline; gap: var(--space-4)"><p class="num" style={big}>{r.hp}</p><p style={p18}>base HP, plus Might and your class’s HP bonus</p></div>
+<div style="display: flex; align-items: baseline; gap: var(--space-4)"><p class="num" style={big}>{r.trainings}</p><p style={p18}><Term term="trainings" id={`trn-${r.slug}`}>trainings</Term>, each in a different skill</p></div>
+</div>
+</div>
+</div>
+<div style={row}>
+<div style={`${col}; gap: var(--space-4)`}>
+<h3 style={h3}>Trait</h3>
+{r.traits.map((t) => <div class="trait"><h4>{t.name}</h4><p>{t.text}</p></div>)}
+</div>
+<div style={`${col}; gap: var(--space-4)`}>
+<h3 style={h3}>Plays to its strengths</h3>
+{r.suits.length === 0
+  ? <p style="margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft)">Any class. The +1 goes wherever your class needs it.</p>
+  : <>
+    <p style={p17}>Suits {suitsLine(r)} classes: those whose primary attribute it raises.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
+    {suited(r.suits).map((c) => (
+    <a class="chipc" href={url(`hellebore/classes/#${c}`)}><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d={CLASS_ICONS[c]}></path></svg><span>{CLASS_NAMES[c]}</span></a>
+    ))}
+    </div>
+  </>}
+</div>
+</div>
+</div>
+</section>
+))}
+
+<section class="night" aria-labelledby="cmp-title">
+<div class="wrap" style="padding-top: var(--space-24); padding-bottom: var(--space-24); display: flex; flex-direction: column; gap: var(--space-10)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-16)">
+<h2 id="cmp-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">Side by side</h2>
+<p style="margin: 0; font: 400 17px/26px var(--f-serif); color: var(--soft); max-width: 44ch">Every race’s modifiers add up to +1. Any race may then move 1 point from one score to another, once.</p>
+</div>
+<div class="cmpw">
+<table class="cmp" style="width: 100%; min-width: 920px; border-collapse: collapse">
+<caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">The five races compared</caption>
+<thead><tr><th scope="col">Race</th>{ATTRIBUTES.map((a) => <th scope="col">{a}</th>)}<th scope="col">Base HP</th><th scope="col"><Term term="trainings" id="trn-table">Trainings</Term></th><th scope="col">Trait</th><th scope="col">Suits</th></tr></thead>
+<tbody>
+{RACES.map((r) => (
+<tr>
+<td class="n">{r.name}</td>
+{r.anyOne ? <td class="v" colspan="4">+1 to any one</td> : ATTRIBUTES.map((a) => <td class="v">{signed(r.mods[a])}</td>)}
+<td class="v">{r.hp}</td><td class="v">{r.trainings}</td><td>{r.traits.map((t) => t.name).join(', ')}</td><td>{r.suits.length ? `${suitsLine(r)} classes` : 'Any class'}</td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font: 400 16px/24px var(--f-ui); color: var(--muted)">More races will come with the setting.</p>
+</div>
+</section>
+</main>
+<script>
+  import { initPicker } from '../../scripts/picker';
+  initPicker('race');
+</script>
+</Site>
