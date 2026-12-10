@@ -1,0 +1,10 @@
+---
+// A rules term outside the ability cards, with the same tooltip as the card keywords (src/scripts/keywords.ts).
+// Renders a real button described by its own role="tooltip" element; the keyword script shows it on hover,
+// keyboard focus and tap. Usage: <Term term="trainings" id="trn-intro">trainings</Term>
+import { TERMS, type TermName } from '../lib/terms';
+interface Props { term: TermName; id: string }
+const { term, id } = Astro.props;
+const tipId = `tip-${id}`;
+---
+<button type="button" class="kw" aria-describedby={tipId}><slot /></button><span class="kw-tip" role="tooltip" id={tipId} hidden>{TERMS[term]}</span>

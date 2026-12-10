@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import Term from '../../components/Term.astro';
 import { url, PATREON, KOFI, INSTAGRAM, HANDBOOK_PDF, QUICK_RULES_PDF } from '../../lib/url';
 ---
 <Site title="How Hellebore plays — Wildbloom Studio" current="how-it-plays" description="Roll a d20, spend six action points, and hold your lane: how a turn of Hellebore works.">
@@ -24,7 +25,7 @@ import { url, PATREON, KOFI, INSTAGRAM, HANDBOOK_PDF, QUICK_RULES_PDF } from '..
 <div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); align-items: flex-end">
 <h2 id="roll-title" style="flex: 1 1 520px; font: 400 clamp(64px, 9vw, 136px)/0.95 var(--f-display); color: var(--fg)">d20 + one attribute</h2>
-<p style="flex: 1 1 320px; margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 36ch">Beat the target number. Beat it by 10 or more for a critical success, and a critical hit deals double damage.</p>
+<p style="flex: 1 1 320px; margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 36ch">Beat the target number. Beat it by 10 for a critical: double damage on a hit.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-10) var(--space-8)"><div class="step"><h3>Might</h3><p>Strength and toughness</p></div><div class="step"><h3>Agility</h3><p>Speed and precision</p></div><div class="step"><h3>Mind</h3><p>Learning and preparation</p></div><div class="step"><h3>Will</h3><p>Presence, faith and resolve</p></div></div>
 </div>
@@ -35,16 +36,16 @@ import { url, PATREON, KOFI, INSTAGRAM, HANDBOOK_PDF, QUICK_RULES_PDF } from '..
 <h2 id="turn-title" style="flex: 1 1 420px; font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">Six action points, every turn, every level</h2>
 <div role="img" aria-label="Six action points" style="flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: var(--space-8); padding: var(--space-4)"><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span><span class="bigpip"></span></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-10) var(--space-8)"><div class="step"><h3>Start</h3><p>Roll a d6 for each spent ability to see if it is ready again.</p></div><div class="step"><h3>Spend</h3><p>Use your 6 AP on ready abilities, each once per turn.</p></div><div class="step"><h3>Keep</h3><p>AP you hold back pays for Instants on the enemy’s turn.</p></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-10) var(--space-8)"><div class="step"><h3>Start</h3><p>Roll a d6 for each spent ability: is it ready again?</p></div><div class="step"><h3>Spend</h3><p>Use your 6 AP on ready abilities, each once per turn.</p></div><div class="step"><h3>Keep</h3><p>AP you hold back pays for Instants on the enemy’s turn.</p></div></div>
 </div>
 </section>
 <section class="bone" aria-labelledby="load-title">
 <div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-16); align-items: flex-end">
 <h2 id="load-title" style="flex: 1 1 440px; font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg)">Your class is the abilities you carry</h2>
-<p style="flex: 1 1 320px; margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 40ch">Pick four at level 1 and one more each level. They lie face up. Combos are a bonus, never a requirement.</p>
+<p style="flex: 1 1 320px; margin: 0; font: 400 19px/30px var(--f-serif); color: var(--soft); max-width: 40ch">Pick four at level 1 and one more each level. They lie face up, always.</p>
 </div>
-<figure data-slot="three ability cards, from Player’s Handbook v0.2" aria-label="One ability for each ready rule: Hex, Riposte and Last Bastion" style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); gap: var(--space-10) var(--space-8)"><div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
+<figure data-slot="three ability cards, from Player’s Handbook v0.3" aria-label="One ability for each ready rule: Hex, Riposte and Last Bastion" style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); gap: var(--space-10) var(--space-8)"><div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
 <p style="margin: 0; font: 400 28px/1.1 var(--f-display); color: var(--fg)">At will</p>
 <p style="margin: 0; font: 400 17px/26px var(--f-serif); color: var(--soft)">Always ready</p>
 <article class="card"><div class="art"><span class="apr" role="img" aria-label="Costs 1 AP"><span class="apd"></span></span><span class="chips"><span class="chip "><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="Spell"><path d="M11.5 2 L5 11 H10 L8 18 L15 8.5 H10 Z"></path></svg></span></span><span class="sig"><svg width="56" height="56" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2 10 C5 5 15 5 18 10 C15 15 5 15 2 10 Z M10 6.5 C11.6 8.5 11.6 11.5 10 13.5 C8.4 11.5 8.4 8.5 10 6.5 Z"></path></svg></span></div><div class="panel"><p class="cn">Hex</p><p class="ct">Spell</p><p class="cx">One enemy, any lane: it is Hexed until the end of combat: it takes +1d4 damage from your attacks.</p><p class="cf"><span>Warlock</span><span class="rd">At will</span></p></div></article>
@@ -73,10 +74,10 @@ import { url, PATREON, KOFI, INSTAGRAM, HANDBOOK_PDF, QUICK_RULES_PDF } from '..
 <section class="bone" aria-labelledby="char-title">
 <div class="wrap" style="padding-top: var(--space-32); padding-bottom: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
 <h2 id="char-title" style="font: 400 clamp(40px, 4.4vw, 60px)/1.05 var(--f-display); color: var(--fg); max-width: 18ch">A level 1 character in a few minutes</h2>
-<ol style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-10) var(--space-8)"><li class="step" style="list-style: none"><h3>Class</h3><p>Your role, attribute and abilities</p></li><li class="step" style="list-style: none"><h3>Attributes</h3><p>All start at 0, plus your +1</p></li><li class="step" style="list-style: none"><h3>Skills</h3><p>Three training points</p></li><li class="step" style="list-style: none"><h3>Equipment</h3><p>Armor and one weapon</p></li><li class="step" style="list-style: none"><h3>Loadout</h3><p>Four abilities, face up</p></li></ol>
+<ol style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-10) var(--space-8)"><li class="step" style="list-style: none"><h3>Race</h3><p>One of five, each with its own +1</p></li><li class="step" style="list-style: none"><h3>Class</h3><p>Your role, attribute and abilities</p></li><li class="step" style="list-style: none"><h3>Attributes</h3><p>All start at 0, plus your race</p></li><li class="step" style="list-style: none"><h3>Skills</h3><p>The <Term term="trainings" id="trn-how">trainings</Term> your race gives</p></li><li class="step" style="list-style: none"><h3>Equipment</h3><p>Armor and one weapon</p></li><li class="step" style="list-style: none"><h3>Loadout</h3><p>Four abilities, face up</p></li></ol>
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-3)">
 <a class="btn pri" href={url("hellebore/classes/")}>Choose a class</a>
-<a class="btn sec" href={url("#playtest")}>Get the Player’s Handbook</a>
+<a class="btn sec" href={url("hellebore/races/")}>Meet the races</a>
 </div>
 </div>
 </section>
